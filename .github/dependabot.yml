@@ -4,9 +4,15 @@
 # https://help.github.com/github/administering-a-repository/configuration-options-for-dependency-updates
 
 version: 2
+
+multi-ecosystem-groups:
+  all-dependencies:
+    schedule:
+      interval: daily
+
 updates:
   # Maintain dependencies for Composer
   - package-ecosystem: "composer" # See documentation for possible values
     directory: "/" # Location of package manifests
-    schedule:
-      interval: "daily"
+    patterns: ["*"]
+    multi-ecosystem-group: all-dependencies
